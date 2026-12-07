@@ -1,3 +1,34 @@
+<?php
+const PDV = 0.25;
+const POPUST_CLANOVI = 0.15;
+const CIJENA_ODRZAVANJA = 12;
+const POPUST_ODRZAVANJE = 0.10;
+const PRAG_POPUSTA = 20;
+
+$usluga1 = "Procjena rizika";
+$cijena1 = 450;
+$opis1 = "Pregledavamo sustave, podatke i procese i procjenjujemo gdje su najveći rizici za tvrtku.";
+
+$usluga2 = "Sigurnosna analiza";
+$cijena2 = 1280;
+$opis2 = "Detaljno testiramo web stranicu, mrežu i aplikacije te tražimo ranjivosti prije napadača.";
+
+$usluga3 = "Edukacija zaposlenika";
+$cijena3 = 300;
+$opis3 = "Radionica na kojoj zaposlenici uče prepoznati phishing i druge oblike socijalnog inženjeringa.";
+
+$pdv1 = $cijena1 * PDV;
+$ukupno1 = $cijena1 + $pdv1;
+$clanovi1 = round($ukupno1 * (1 - POPUST_CLANOVI));
+
+$pdv2 = $cijena2 * PDV;
+$ukupno2 = $cijena2 + $pdv2;
+$clanovi2 = round($ukupno2 * (1 - POPUST_CLANOVI));
+
+$pdv3 = $cijena3 * PDV;
+$ukupno3 = $cijena3 + $pdv3;
+$clanovi3 = round($ukupno3 * (1 - POPUST_CLANOVI));
+?>
 <!DOCTYPE html>
 <!-- TSD-4RT  22.09.2026. -->
 <html lang="hr">
@@ -121,6 +152,104 @@
     <div class="container">
       <div class="section-head">
         <span class="kicker">Cjenik</span>
+        <h2>Cijene usluga s PDV-om</h2>
+        <p>Cijene osnovnih usluga s izračunatim PDV-om od <?php echo PDV * 100; ?> %.</p>
+      </div>
+
+      <div class="price-table-wrap">
+        <table class="price-table">
+          <thead>
+            <tr>
+              <th scope="col">Usluga</th>
+              <th scope="col">Bez PDV-a</th>
+              <th scope="col">PDV</th>
+              <th scope="col">Ukupno</th>
+              <th scope="col">Za članove (−15 %)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <?php echo $usluga1; ?>
+                <?php if ($cijena1 < 500) { echo '<span class="oznaka-povoljno">Povoljno</span>'; } ?>
+                <br><small><?php echo mb_substr($opis1, 0, 40) . "…"; ?></small>
+                <?php if ($ukupno1 > 1000) { echo "<br><small>Moguće plaćanje u 3 rate po " . number_format(round($ukupno1 / 3, 2), 2, ",", ".") . " €</small>"; } ?>
+              </td>
+              <td class="price"><?php echo number_format($cijena1, 2, ",", "."); ?> €</td>
+              <td class="price"><?php echo number_format($pdv1, 2, ",", "."); ?> €</td>
+              <td class="price"><?php echo number_format($ukupno1, 2, ",", "."); ?> €</td>
+              <td class="price"><?php echo number_format($clanovi1, 2, ",", "."); ?> €</td>
+            </tr>
+            <tr>
+              <td>
+                <?php echo $usluga2; ?>
+                <?php if ($cijena2 < 500) { echo '<span class="oznaka-povoljno">Povoljno</span>'; } ?>
+                <br><small><?php echo mb_substr($opis2, 0, 40) . "…"; ?></small>
+                <?php if ($ukupno2 > 1000) { echo "<br><small>Moguće plaćanje u 3 rate po " . number_format(round($ukupno2 / 3, 2), 2, ",", ".") . " €</small>"; } ?>
+              </td>
+              <td class="price"><?php echo number_format($cijena2, 2, ",", "."); ?> €</td>
+              <td class="price"><?php echo number_format($pdv2, 2, ",", "."); ?> €</td>
+              <td class="price"><?php echo number_format($ukupno2, 2, ",", "."); ?> €</td>
+              <td class="price"><?php echo number_format($clanovi2, 2, ",", "."); ?> €</td>
+            </tr>
+            <tr>
+              <td>
+                <?php echo $usluga3; ?>
+                <?php if ($cijena3 < 500) { echo '<span class="oznaka-povoljno">Povoljno</span>'; } ?>
+                <br><small><?php echo mb_substr($opis3, 0, 40) . "…"; ?></small>
+                <?php if ($ukupno3 > 1000) { echo "<br><small>Moguće plaćanje u 3 rate po " . number_format(round($ukupno3 / 3, 2), 2, ",", ".") . " €</small>"; } ?>
+              </td>
+              <td class="price"><?php echo number_format($cijena3, 2, ",", "."); ?> €</td>
+              <td class="price"><?php echo number_format($pdv3, 2, ",", "."); ?> €</td>
+              <td class="price"><?php echo number_format($ukupno3, 2, ",", "."); ?> €</td>
+              <td class="price"><?php echo number_format($clanovi3, 2, ",", "."); ?> €</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="price-note">Cijene ažurirane: <?php echo date("j. n. Y."); ?></p>
+      <p class="price-note">Zbroj triju rata za uslugu <?php echo $usluga2; ?>: <?php echo number_format(round($ukupno2 / 3, 2) * 3, 2, ",", "."); ?> €</p>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Održavanje</span>
+        <h2>Mjesečno održavanje računala</h2>
+        <p><?php echo CIJENA_ODRZAVANJA; ?> € po računalu mjesečno. Za <?php echo PRAG_POPUSTA; ?> i više računala cijeli iznos umanjuje se za <?php echo POPUST_ODRZAVANJE * 100; ?> %.</p>
+      </div>
+
+      <div class="price-table-wrap">
+        <table class="price-table">
+          <thead>
+            <tr>
+              <th scope="col">Broj računala</th>
+              <th scope="col">Mjesečno</th>
+            </tr>
+          </thead>
+          <tbody>
+            <?php
+            for ($i = 5; $i <= 50; $i += 5) {
+                $iznos = $i * CIJENA_ODRZAVANJA;
+                $klasa = "";
+                if ($i >= PRAG_POPUSTA) {
+                    $iznos = $iznos * (1 - POPUST_ODRZAVANJE);
+                    $klasa = "red-popust";
+                }
+                echo "<tr class=\"$klasa\"><td>$i</td><td class=\"price\">" . number_format($iznos, 2, ",", ".") . " €</td></tr>";
+            }
+            ?>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Cjenik</span>
         <h2>Cijene edukacija</h2>
         <p>Cijena edukacije ovisi o razini sadržaja i veličini grupe. Za analize weba i penetracijsko testiranje šaljemo prilagođenu ponudu nakon kratkog razgovora o opsegu.</p>
       </div>
@@ -213,7 +342,11 @@
       <ul>
         <li><a href="https://www.google.com/maps/search/Ivana+Gundulica+14+Daruvar" target="_blank" rel="noopener">Ivana Gundulića 14, Daruvar</a></li>
         <li><a href="tel:+38543123456">+385 43 123 456</a></li>
-        <li><a href="mailto:info@sigurnoit.hr">info@sigurnoit.hr</a></li>
+        <li><?php
+        $email = " Info@SigurnaMreza.HR ";
+        $emailPrikaz = strtolower(trim($email));
+        echo "<a href=\"mailto:$emailPrikaz\">$emailPrikaz</a>";
+        ?></li>
         <li>Radno vrijeme: Pon–Pet, 8:00–16:00</li>
       </ul>
     </div>
@@ -233,6 +366,10 @@
 
   <div class="container footer-bottom">
     <p>© 2026 SigurnoIT d.o.o. Sva prava pridržana.</p>
+    <p><?php
+    $godinaOsnutka = 2019;
+    echo "Na tržištu od " . $godinaOsnutka . ". — već " . (date("Y") - $godinaOsnutka) . " godina";
+    ?></p>
     <ul>
       <li><a href="politika-privatnosti.html">Politika privatnosti</a></li>
       <li><a href="uvjeti-koristenja.html">Uvjeti korištenja</a></li>

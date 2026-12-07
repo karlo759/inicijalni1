@@ -114,7 +114,11 @@
       <ul>
         <li><a href="https://www.google.com/maps/search/Ivana+Gundulica+14+Daruvar" target="_blank" rel="noopener">Ivana Gundulića 14, Daruvar</a></li>
         <li><a href="tel:+38543123456">+385 43 123 456</a></li>
-        <li><a href="mailto:info@sigurnoit.hr">info@sigurnoit.hr</a></li>
+        <li><?php
+        $email = " Info@SigurnaMreza.HR ";
+        $emailPrikaz = strtolower(trim($email));
+        echo "<a href=\"mailto:$emailPrikaz\">$emailPrikaz</a>";
+        ?></li>
         <li>Radno vrijeme: Pon–Pet, 8:00–16:00</li>
       </ul>
     </div>
@@ -134,6 +138,10 @@
 
   <div class="container footer-bottom">
     <p>© 2026 SigurnoIT d.o.o. Sva prava pridržana.</p>
+    <p><?php
+    $godinaOsnutka = 2019;
+    echo "Na tržištu od " . $godinaOsnutka . ". — već " . (date("Y") - $godinaOsnutka) . " godina";
+    ?></p>
     <ul>
       <li><a href="politika-privatnosti.html">Politika privatnosti</a></li>
       <li><a href="uvjeti-koristenja.html">Uvjeti korištenja</a></li>

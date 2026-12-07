@@ -531,3 +531,24 @@ table.price-table{
 .contact-info-item svg{ width: 22px; height: 22px; color: var(--gold-dark); flex-shrink: 0; margin-top: 2px; }
 .contact-info-item h3{ font-size: 1rem; margin-bottom: 2px; }
 .contact-info-item p{ margin-bottom: 0; color: var(--text-soft); font-size: 0.95rem; }
+
+.field select{
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--text);
+}
+.oznaka-povoljno{ display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: var(--radius); background: var(--safe); color: #fff; font-size: 0.8rem; }
+.price-table tr.red-popust{ background: #E7F1EA; }
+.status-otvoreno{ color: var(--safe); font-weight: 700; }
+.status-zatvoreno{ color: #888; font-weight: 700; }
+.radno-vrijeme td{ padding: 2px 12px 2px 0; }
+.radno-vrijeme tr.danas{ font-weight: 700; color: var(--gold-dark); }
+.kalendar{ border-collapse: collapse; }
+.kalendar th, .kalendar td{ width: 48px; height: 40px; text-align: center; border: 1px solid var(--line); }
+.kalendar td.vikend{ background: var(--paper-2); color: var(--danger); }
+.zvjezdice{ color: var(--gold); font-size: 1.3rem; letter-spacing: 2px; }
+.pozdrav{ color: var(--gold); font-weight: 700; margin-bottom: 8px; }

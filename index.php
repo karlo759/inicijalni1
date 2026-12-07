@@ -1,3 +1,18 @@
+<?php
+$sat = (int) date("G");
+
+$klijent1 = "Marija, računovodstveni ured";
+$misljenje1 = "Nakon edukacije nitko u uredu više ne otvara sumnjive privitke.";
+$ocjena1 = 5;
+
+$klijent2 = "Ivan, web trgovina";
+$misljenje2 = "Analiza je pronašla dvije ranjivosti koje smo odmah popravili.";
+$ocjena2 = 4;
+
+$klijent3 = "Petra, mala tvrtka";
+$misljenje3 = "Korisni savjeti, ali na izvještaj smo čekali malo dulje.";
+$ocjena3 = 3;
+?>
 <!DOCTYPE html>
 <!-- TSD-4RT  22.09.2026. -->
 <html lang="hr">
@@ -41,7 +56,16 @@
   <section class="hero">
     <div class="container hero-inner">
       <div>
-        <span class="hero-eyebrow">Informacijska sigurnost, objašnjena jasno</span>
+        <p class="pozdrav"><?php
+      if ($sat < 12) {
+          echo "Dobro jutro";
+      } elseif ($sat < 18) {
+          echo "Dobar dan";
+      } else {
+          echo "Dobra večer";
+      }
+      ?></p>
+      <span class="hero-eyebrow">Informacijska sigurnost, objašnjena jasno</span>
         <h1>Vaša tvrtka zaslužuje sigurnost bez žargona.</h1>
         <p class="lede">Analiziramo, educiramo i savjetujemo — tako da vi i vaš tim znate točno gdje ste ranjivi i što učiniti po tom pitanju, bez tehničkog žargona koji zbunjuje.</p>
         <div class="hero-actions">
@@ -88,6 +112,56 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6.5 L12 3 L20 6.5 L12 10 L4 6.5Z"/><path d="M7 8.5 V14 C7 16 9 18 12 18 C15 18 17 16 17 14 V8.5"/><line x1="20" y1="6.5" x2="20" y2="13"/></svg>
           <h3>Edukacija zaposlenika</h3>
           <p>Najveći sigurnosni rizik su ljudi, ne tehnologija. Učimo vaš tim prepoznati prijetnje prije nego što postanu problem.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Mišljenja klijenata</span>
+        <h2>Što kažu naši klijenti</h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <p class="zvjezdice"><?php
+          for ($i = 1; $i <= 5; $i++) {
+              if ($i <= $ocjena1) {
+                  echo "★";
+              } else {
+                  echo "☆";
+              }
+          }
+          ?></p>
+          <p><?php echo $misljenje1; ?></p>
+          <h3><?php echo $klijent1; ?></h3>
+        </div>
+        <div class="card">
+          <p class="zvjezdice"><?php
+          for ($i = 1; $i <= 5; $i++) {
+              if ($i <= $ocjena2) {
+                  echo "★";
+              } else {
+                  echo "☆";
+              }
+          }
+          ?></p>
+          <p><?php echo $misljenje2; ?></p>
+          <h3><?php echo $klijent2; ?></h3>
+        </div>
+        <div class="card">
+          <p class="zvjezdice"><?php
+          for ($i = 1; $i <= 5; $i++) {
+              if ($i <= $ocjena3) {
+                  echo "★";
+              } else {
+                  echo "☆";
+              }
+          }
+          ?></p>
+          <p><?php echo $misljenje3; ?></p>
+          <h3><?php echo $klijent3; ?></h3>
         </div>
       </div>
     </div>
@@ -232,7 +306,11 @@
       <ul>
         <li><a href="https://www.google.com/maps/search/Ivana+Gundulica+14+Daruvar" target="_blank" rel="noopener">Ivana Gundulića 14, Daruvar</a></li>
         <li><a href="tel:+38543123456">+385 43 123 456</a></li>
-        <li><a href="mailto:info@sigurnoit.hr">info@sigurnoit.hr</a></li>
+        <li><?php
+        $email = " Info@SigurnaMreza.HR ";
+        $emailPrikaz = strtolower(trim($email));
+        echo "<a href=\"mailto:$emailPrikaz\">$emailPrikaz</a>";
+        ?></li>
         <li>Radno vrijeme: Pon–Pet, 8:00–16:00</li>
       </ul>
     </div>
@@ -252,6 +330,10 @@
 
   <div class="container footer-bottom">
     <p>© 2026 SigurnoIT d.o.o. Sva prava pridržana.</p>
+    <p><?php
+    $godinaOsnutka = 2019;
+    echo "Na tržištu od " . $godinaOsnutka . ". — već " . (date("Y") - $godinaOsnutka) . " godina";
+    ?></p>
     <ul>
       <li><a href="politika-privatnosti.html">Politika privatnosti</a></li>
       <li><a href="uvjeti-koristenja.html">Uvjeti korištenja</a></li>

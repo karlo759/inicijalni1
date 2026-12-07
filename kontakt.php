@@ -1,3 +1,55 @@
+<?php
+const RADNI_OD = 8;
+const RADNI_DO = 16;
+const SUBOTA_OD = 9;
+const SUBOTA_DO = 13;
+
+$dan = (int) date("N");
+$sat = (int) date("G");
+
+if ($dan <= 5 && $sat >= RADNI_OD && $sat < RADNI_DO) {
+    $poruka = "Otvoreno — radimo do " . RADNI_DO . ":00";
+    $klasaPoruke = "status-otvoreno";
+} elseif ($dan === 6 && $sat >= SUBOTA_OD && $sat < SUBOTA_DO) {
+    $poruka = "Otvoreno — radimo do " . SUBOTA_DO . ":00";
+    $klasaPoruke = "status-otvoreno";
+} elseif ($dan <= 5 && $sat < RADNI_OD) {
+    $poruka = "Zatvoreno — otvaramo danas u " . RADNI_OD . ":00";
+    $klasaPoruke = "status-zatvoreno";
+} elseif ($dan === 6 && $sat < SUBOTA_OD) {
+    $poruka = "Zatvoreno — otvaramo danas u " . SUBOTA_OD . ":00";
+    $klasaPoruke = "status-zatvoreno";
+} elseif ($dan <= 4 || $dan === 7) {
+    $poruka = "Zatvoreno — otvaramo sutra u " . RADNI_OD . ":00";
+    $klasaPoruke = "status-zatvoreno";
+} elseif ($dan === 5) {
+    $poruka = "Zatvoreno — otvaramo sutra u " . SUBOTA_OD . ":00";
+    $klasaPoruke = "status-zatvoreno";
+} else {
+    $poruka = "Zatvoreno — otvaramo u ponedjeljak u " . RADNI_OD . ":00";
+    $klasaPoruke = "status-zatvoreno";
+}
+
+$mjesec = (int) date("n");
+$godina = (int) date("Y");
+$prviUMjesecu = mktime(0, 0, 0, $mjesec, 1, $godina);
+$brojDana = (int) date("t", $prviUMjesecu);
+$prviDan = (int) date("N", $prviUMjesecu);
+$nazivMjeseca = match ($mjesec) {
+    1 => "siječanj",
+    2 => "veljača",
+    3 => "ožujak",
+    4 => "travanj",
+    5 => "svibanj",
+    6 => "lipanj",
+    7 => "srpanj",
+    8 => "kolovoz",
+    9 => "rujan",
+    10 => "listopad",
+    11 => "studeni",
+    12 => "prosinac",
+};
+?>
 <!DOCTYPE html>
 <!-- TSD-4RT  22.09.2026. -->
 <html lang="hr">
@@ -73,6 +125,26 @@
               <input type="tel" id="cf-phone" name="phone" required>
               <p class="error-msg" id="err-phone"></p>
             </div>
+            <div class="field">
+              <label for="cf-zaposlenici">Broj zaposlenika</label>
+              <select id="cf-zaposlenici" name="zaposlenici">
+                <?php
+                for ($i = 10; $i <= 200; $i += 10) {
+                    echo "<option value=\"$i\">$i</option>";
+                }
+                ?>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cf-osnutak">Godina osnutka vaše tvrtke</label>
+              <select id="cf-osnutak" name="osnutak">
+                <?php
+                for ($g = (int) date("Y"); $g >= 1990; $g--) {
+                    echo "<option value=\"$g\">$g</option>";
+                }
+                ?>
+              </select>
+            </div>
             <div class="field full">
               <label for="cf-message">Poruka <span class="req">*</span></label>
               <textarea id="cf-message" name="message" rows="6" required></textarea>
@@ -97,7 +169,35 @@
           </div>
           <div class="contact-info-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7 V12 L15.5 14"/></svg>
-            <div><h3>Radno vrijeme</h3><p>Ponedjeljak–petak, 8:00–16:00</p></div>
+            <div>
+              <h3>Radno vrijeme</h3>
+              <table class="radno-vrijeme">
+                <?php
+                for ($d = 1; $d <= 7; $d++) {
+                    $nazivDana = match ($d) {
+                        1 => "Ponedjeljak",
+                        2 => "Utorak",
+                        3 => "Srijeda",
+                        4 => "Četvrtak",
+                        5 => "Petak",
+                        6 => "Subota",
+                        7 => "Nedjelja",
+                    };
+                    $vrijeme = match ($d) {
+                        1, 2, 3, 4, 5 => RADNI_OD . ":00–" . RADNI_DO . ":00",
+                        6 => SUBOTA_OD . ":00–" . SUBOTA_DO . ":00",
+                        7 => "ne radimo",
+                    };
+                    $klasa = "";
+                    if ($d === $dan) {
+                        $klasa = "danas";
+                    }
+                    echo "<tr class=\"$klasa\"><td>$nazivDana</td><td>$vrijeme</td></tr>";
+                }
+                ?>
+              </table>
+              <p class="<?php echo $klasaPoruke; ?>"><?php echo $poruka; ?></p>
+            </div>
           </div>
           <div class="contact-info-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21 C12 21 5 14.5 5 9.5 C5 5.9 8.1 3 12 3 C15.9 3 19 5.9 19 9.5 C19 14.5 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.6"/></svg>
@@ -125,6 +225,36 @@
           tabindex="-1">
         </iframe>
       </a>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Kalendar</span>
+        <h2><?php echo ucfirst($nazivMjeseca) . " " . $godina . "."; ?></h2>
+      </div>
+      <table class="kalendar">
+        <tr><th>Po</th><th>Ut</th><th>Sr</th><th>Če</th><th>Pe</th><th>Su</th><th>Ne</th></tr>
+        <tr>
+        <?php
+        for ($i = 1; $i < $prviDan; $i++) {
+            echo "<td></td>";
+        }
+        for ($d = 1; $d <= $brojDana; $d++) {
+            $stupac = ($prviDan - 1 + $d - 1) % 7 + 1;
+            $klasa = "";
+            if ($stupac >= 6) {
+                $klasa = "vikend";
+            }
+            echo "<td class=\"$klasa\">$d</td>";
+            if ($stupac === 7 && $d < $brojDana) {
+                echo "</tr><tr>";
+            }
+        }
+        ?>
+        </tr>
+      </table>
     </div>
   </section>
 
@@ -170,7 +300,11 @@
       <ul>
         <li><a href="https://www.google.com/maps/search/Ivana+Gundulica+14+Daruvar" target="_blank" rel="noopener">Ivana Gundulića 14, Daruvar</a></li>
         <li><a href="tel:+38543123456">+385 43 123 456</a></li>
-        <li><a href="mailto:info@sigurnoit.hr">info@sigurnoit.hr</a></li>
+        <li><?php
+        $email = " Info@SigurnaMreza.HR ";
+        $emailPrikaz = strtolower(trim($email));
+        echo "<a href=\"mailto:$emailPrikaz\">$emailPrikaz</a>";
+        ?></li>
         <li>Radno vrijeme: Pon–Pet, 8:00–16:00</li>
       </ul>
     </div>
@@ -190,6 +324,10 @@
 
   <div class="container footer-bottom">
     <p>© 2026 SigurnoIT d.o.o. Sva prava pridržana.</p>
+    <p><?php
+    $godinaOsnutka = 2019;
+    echo "Na tržištu od " . $godinaOsnutka . ". — već " . (date("Y") - $godinaOsnutka) . " godina";
+    ?></p>
     <ul>
       <li><a href="politika-privatnosti.html">Politika privatnosti</a></li>
       <li><a href="uvjeti-koristenja.html">Uvjeti korištenja</a></li>
