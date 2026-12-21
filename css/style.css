@@ -170,7 +170,7 @@ p{ margin: 0 0 1em; max-width: 68ch; }
   transition: color 0.15s ease, background-color 0.15s ease;
 }
 .nav-menu a:hover{ color: var(--on-dark); background: var(--navy-2); }
-.nav-menu a.is-active{ color: var(--on-dark); }
+.nav-menu a.aktivna{ color: var(--on-dark); text-decoration: underline; text-underline-offset: 4px; }
 .nav-menu a.nav-cta{
   background: var(--gold);
   color: var(--ink);
