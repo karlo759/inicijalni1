@@ -5,29 +5,28 @@ const CIJENA_ODRZAVANJA = 12;
 const POPUST_ODRZAVANJE = 0.10;
 const PRAG_POPUSTA = 20;
 
-$usluga1 = "Procjena rizika";
-$cijena1 = 450;
-$opis1 = "Pregledavamo sustave, podatke i procese i procjenjujemo gdje su najveći rizici za tvrtku.";
-
-$usluga2 = "Sigurnosna analiza";
-$cijena2 = 1280;
-$opis2 = "Detaljno testiramo web stranicu, mrežu i aplikacije te tražimo ranjivosti prije napadača.";
-
-$usluga3 = "Edukacija zaposlenika";
-$cijena3 = 300;
-$opis3 = "Radionica na kojoj zaposlenici uče prepoznati phishing i druge oblike socijalnog inženjeringa.";
-
-$pdv1 = $cijena1 * PDV;
-$ukupno1 = $cijena1 + $pdv1;
-$clanovi1 = round($ukupno1 * (1 - POPUST_CLANOVI));
-
-$pdv2 = $cijena2 * PDV;
-$ukupno2 = $cijena2 + $pdv2;
-$clanovi2 = round($ukupno2 * (1 - POPUST_CLANOVI));
-
-$pdv3 = $cijena3 * PDV;
-$ukupno3 = $cijena3 + $pdv3;
-$clanovi3 = round($ukupno3 * (1 - POPUST_CLANOVI));
+$usluge = [
+    [
+        "naziv" => "Procjena rizika",
+        "opis" => "Pregledavamo sustave, podatke i procese i procjenjujemo gdje su najveći rizici za tvrtku.",
+        "cijena" => 450,
+    ],
+    [
+        "naziv" => "Sigurnosna analiza",
+        "opis" => "Detaljno testiramo web stranicu, mrežu i aplikacije te tražimo ranjivosti prije napadača.",
+        "cijena" => 1280,
+    ],
+    [
+        "naziv" => "Edukacija zaposlenika",
+        "opis" => "Radionica na kojoj zaposlenici uče prepoznati phishing i druge oblike socijalnog inženjeringa.",
+        "cijena" => 300,
+    ],
+    [
+        "naziv" => "Sigurnosno savjetovanje",
+        "opis" => "Pomažemo tvrtkama odabrati mjere za zaštitu podataka.",
+        "cijena" => 200,
+    ],
+];
 ?>
 <!DOCTYPE html>
 <!-- TSD-4RT  22.09.2026. -->
@@ -161,6 +160,7 @@ $clanovi3 = round($ukupno3 * (1 - POPUST_CLANOVI));
           <thead>
             <tr>
               <th scope="col">Usluga</th>
+              <th scope="col">Opis</th>
               <th scope="col">Bez PDV-a</th>
               <th scope="col">PDV</th>
               <th scope="col">Ukupno</th>
@@ -168,47 +168,35 @@ $clanovi3 = round($ukupno3 * (1 - POPUST_CLANOVI));
             </tr>
           </thead>
           <tbody>
+            <?php
+            $zbroj = 0;
+            foreach ($usluge as $usluga) {
+                $cijena = $usluga["cijena"];
+                $pdv = round($cijena * PDV, 2);
+                $ukupno = $cijena + $pdv;
+                $zbroj += $ukupno;
+                $clanovi = round($ukupno * (1 - POPUST_CLANOVI));
+            ?>
             <tr>
               <td>
-                <?php echo $usluga1; ?>
-                <?php if ($cijena1 < 500) { echo '<span class="oznaka-povoljno">Povoljno</span>'; } ?>
-                <br><small><?php echo mb_substr($opis1, 0, 40) . "…"; ?></small>
-                <?php if ($ukupno1 > 1000) { echo "<br><small>Moguće plaćanje u 3 rate po " . number_format(round($ukupno1 / 3, 2), 2, ",", ".") . " €</small>"; } ?>
+                <?= $usluga["naziv"] ?>
+                <?php if ($cijena < 500) { echo '<span class="oznaka-povoljno">Povoljno</span>'; } ?>
+                <?php if ($ukupno > 1000) { ?>
+                  <br><small>Moguće plaćanje u 3 rate po <?= number_format($ukupno / 3, 2, ",", ".") ?> €</small>
+                <?php } ?>
               </td>
-              <td class="price"><?php echo number_format($cijena1, 2, ",", "."); ?> €</td>
-              <td class="price"><?php echo number_format($pdv1, 2, ",", "."); ?> €</td>
-              <td class="price"><?php echo number_format($ukupno1, 2, ",", "."); ?> €</td>
-              <td class="price"><?php echo number_format($clanovi1, 2, ",", "."); ?> €</td>
+              <td><?= $usluga["opis"] ?></td>
+              <td class="price"><?= number_format($cijena, 2, ",", ".") ?> €</td>
+              <td class="price"><?= number_format($pdv, 2, ",", ".") ?> €</td>
+              <td class="price"><?= number_format($ukupno, 2, ",", ".") ?> €</td>
+              <td class="price"><?= number_format($clanovi, 2, ",", ".") ?> €</td>
             </tr>
-            <tr>
-              <td>
-                <?php echo $usluga2; ?>
-                <?php if ($cijena2 < 500) { echo '<span class="oznaka-povoljno">Povoljno</span>'; } ?>
-                <br><small><?php echo mb_substr($opis2, 0, 40) . "…"; ?></small>
-                <?php if ($ukupno2 > 1000) { echo "<br><small>Moguće plaćanje u 3 rate po " . number_format(round($ukupno2 / 3, 2), 2, ",", ".") . " €</small>"; } ?>
-              </td>
-              <td class="price"><?php echo number_format($cijena2, 2, ",", "."); ?> €</td>
-              <td class="price"><?php echo number_format($pdv2, 2, ",", "."); ?> €</td>
-              <td class="price"><?php echo number_format($ukupno2, 2, ",", "."); ?> €</td>
-              <td class="price"><?php echo number_format($clanovi2, 2, ",", "."); ?> €</td>
-            </tr>
-            <tr>
-              <td>
-                <?php echo $usluga3; ?>
-                <?php if ($cijena3 < 500) { echo '<span class="oznaka-povoljno">Povoljno</span>'; } ?>
-                <br><small><?php echo mb_substr($opis3, 0, 40) . "…"; ?></small>
-                <?php if ($ukupno3 > 1000) { echo "<br><small>Moguće plaćanje u 3 rate po " . number_format(round($ukupno3 / 3, 2), 2, ",", ".") . " €</small>"; } ?>
-              </td>
-              <td class="price"><?php echo number_format($cijena3, 2, ",", "."); ?> €</td>
-              <td class="price"><?php echo number_format($pdv3, 2, ",", "."); ?> €</td>
-              <td class="price"><?php echo number_format($ukupno3, 2, ",", "."); ?> €</td>
-              <td class="price"><?php echo number_format($clanovi3, 2, ",", "."); ?> €</td>
-            </tr>
+            <?php } ?>
           </tbody>
         </table>
       </div>
+      <p class="price-note">Broj usluga: <?= count($usluge) ?> | Ukupno s PDV-om: <?= number_format($zbroj, 2, ",", ".") ?> €</p>
       <p class="price-note">Cijene ažurirane: <?php echo date("j. n. Y."); ?></p>
-      <p class="price-note">Zbroj triju rata za uslugu <?php echo $usluga2; ?>: <?php echo number_format(round($ukupno2 / 3, 2) * 3, 2, ",", "."); ?> €</p>
     </div>
   </section>
 
