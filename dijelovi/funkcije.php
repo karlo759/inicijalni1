@@ -29,3 +29,13 @@ function jeOtvoreno($dan, $sat) {
     }
     return $dan == 6 && $sat >= SUBOTA_OD && $sat < SUBOTA_DO;
 }
+
+function pozdravPremaSatu($sat) {
+    if ($sat < 12) {
+        return "Dobro jutro";
+    }
+    if ($sat < 18) {
+        return "Dobar dan";
+    }
+    return "Dobra večer";
+}

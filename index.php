@@ -43,15 +43,7 @@ require __DIR__ . "/dijelovi/zaglavlje.php";
   <section class="hero">
     <div class="container hero-inner">
       <div>
-        <p class="pozdrav"><?php
-      if ($sat < 12) {
-          echo "Dobro jutro";
-      } elseif ($sat < 18) {
-          echo "Dobar dan";
-      } else {
-          echo "Dobra večer";
-      }
-      ?></p>
+        <p class="pozdrav"><?= pozdravPremaSatu($sat) ?></p>
       <span class="hero-eyebrow">Informacijska sigurnost, objašnjena jasno</span>
         <h1>Vaša tvrtka zaslužuje sigurnost bez žargona.</h1>
         <p class="lede">Analiziramo, educiramo i savjetujemo — tako da vi i vaš tim znate točno gdje ste ranjivi i što učiniti po tom pitanju, bez tehničkog žargona koji zbunjuje.</p>
