@@ -30,5 +30,21 @@
         }
         ?>
     </ol>
+
+    <h2>B1 – Ključevi umjesto brojeva</h2>
+    <?php
+    $tvrtka = [
+        "naziv" => "SigurnoIT",
+        "grad" => "Daruvar",
+        "godinaOsnutka" => 2019
+    ];
+
+    echo "<p>{$tvrtka['naziv']} iz grada {$tvrtka['grad']} radi od {$tvrtka['godinaOsnutka']}.</p>";
+
+    $tvrtka["email"] = "info@sigurnoit.hr";
+    foreach ($tvrtka as $kljuc => $vrijednost) {
+        echo "$kljuc: $vrijednost<br>";
+    }
+    ?>
 </body>
 </html>
