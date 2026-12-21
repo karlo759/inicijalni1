@@ -76,5 +76,23 @@
     echo "<p>Najskuplja usluga: {$najskuplja['naziv']} ({$najskuplja['cijena']} €)</p>";
     echo "<p>Broj usluga jeftinijih od 500 €: $brojIspod500</p>";
     ?>
+
+    <h2>B3 – Funkcije za nizove</h2>
+    <?php
+    $ocjene = [4, 5, 3, 5, 2];
+    $prosjek = array_sum($ocjene) / count($ocjene);
+    echo "<p>Prosjek ocjena: " . number_format($prosjek, 2, ",", ".") . "</p>";
+
+    rsort($ocjene);
+    echo "<p>Ocjene silazno: " . implode(", ", $ocjene) . "</p>";
+
+    $tekst = "HTML,CSS,PHP,SQL";
+    $tehnologije = explode(",", $tekst);
+    echo "<ul>";
+    foreach ($tehnologije as $tehnologija) {
+        echo "<li>$tehnologija</li>";
+    }
+    echo "</ul>";
+    ?>
 </body>
 </html>
