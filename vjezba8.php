@@ -21,5 +21,14 @@
     }
     echo "</ol>";
     ?>
+
+    <h2>A2 – Petlja foreach</h2>
+    <ol>
+        <?php
+        foreach ($dani as $dan) {
+            echo "<li>$dan</li>";
+        }
+        ?>
+    </ol>
 </body>
 </html>
