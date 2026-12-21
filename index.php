@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . "/dijelovi/funkcije.php";
 $sat = (int) date("G");
 
 $misljenja = [
@@ -116,11 +117,7 @@ require __DIR__ . "/dijelovi/zaglavlje.php";
             $zbrojOcjena += $misljenje["ocjena"];
         ?>
         <div class="card">
-          <p class="zvjezdice"><?php
-          for ($i = 1; $i <= 5; $i++) {
-              echo $i <= $misljenje["ocjena"] ? "★" : "☆";
-          }
-          ?></p>
+          <p class="zvjezdice"><?= zvjezdice($misljenje["ocjena"]) ?></p>
           <p><?= $misljenje["tekst"] ?></p>
           <h3><?= $misljenje["ime"] ?></h3>
         </div>

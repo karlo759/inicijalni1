@@ -1,20 +1,13 @@
 <?php
+require_once __DIR__ . "/dijelovi/funkcije.php";
 require __DIR__ . "/podaci/usluge.php";
-?>
-<?php
-const RADNI_OD = 8;
-const RADNI_DO = 16;
-const SUBOTA_OD = 9;
-const SUBOTA_DO = 13;
 
 $dan = (int) date("N");
 $sat = (int) date("G");
 
-if ($dan <= 5 && $sat >= RADNI_OD && $sat < RADNI_DO) {
-    $poruka = "Otvoreno — radimo do " . RADNI_DO . ":00";
-    $klasaPoruke = "status-otvoreno";
-} elseif ($dan === 6 && $sat >= SUBOTA_OD && $sat < SUBOTA_DO) {
-    $poruka = "Otvoreno — radimo do " . SUBOTA_DO . ":00";
+if (jeOtvoreno($dan, $sat)) {
+    $do = $dan === 6 ? SUBOTA_DO : RADNI_DO;
+    $poruka = "Otvoreno — radimo do " . $do . ":00";
     $klasaPoruke = "status-otvoreno";
 } elseif ($dan <= 5 && $sat < RADNI_OD) {
     $poruka = "Zatvoreno — otvaramo danas u " . RADNI_OD . ":00";

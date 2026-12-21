@@ -1,12 +1,9 @@
 <?php
 // TSD-4RT | KČ | 21.12.2026.
+require_once __DIR__ . "/dijelovi/funkcije.php";
 
 function kvadrat($broj) {
     return $broj * $broj;
-}
-
-function formatirajCijenu($iznos) {
-    return number_format($iznos, 2, ",", ".") . " €";
 }
 
 function ukupnoSPdv($cijena, $stopa = 0.25) {

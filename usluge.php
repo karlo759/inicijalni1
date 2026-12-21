@@ -1,5 +1,5 @@
 <?php
-const PDV = 0.25;
+require_once __DIR__ . "/dijelovi/funkcije.php";
 const POPUST_CLANOVI = 0.15;
 const CIJENA_ODRZAVANJA = 12;
 const POPUST_ODRZAVANJE = 0.10;
@@ -132,7 +132,7 @@ require __DIR__ . "/dijelovi/zaglavlje.php";
             foreach ($usluge as $usluga) {
                 $cijena = $usluga["cijena"];
                 $pdv = round($cijena * PDV, 2);
-                $ukupno = $cijena + $pdv;
+                $ukupno = cijenaSPdv($cijena);
                 $zbroj += $ukupno;
                 $clanovi = round($ukupno * (1 - POPUST_CLANOVI));
             ?>
@@ -141,20 +141,20 @@ require __DIR__ . "/dijelovi/zaglavlje.php";
                 <?= $usluga["naziv"] ?>
                 <?php if ($cijena < 500) { echo '<span class="oznaka-povoljno">Povoljno</span>'; } ?>
                 <?php if ($ukupno > 1000) { ?>
-                  <br><small>Moguće plaćanje u 3 rate po <?= number_format($ukupno / 3, 2, ",", ".") ?> €</small>
+                  <br><small>Moguće plaćanje u 3 rate po <?= formatirajCijenu($ukupno / 3) ?></small>
                 <?php } ?>
               </td>
               <td><?= $usluga["opis"] ?></td>
-              <td class="price"><?= number_format($cijena, 2, ",", ".") ?> €</td>
-              <td class="price"><?= number_format($pdv, 2, ",", ".") ?> €</td>
-              <td class="price"><?= number_format($ukupno, 2, ",", ".") ?> €</td>
-              <td class="price"><?= number_format($clanovi, 2, ",", ".") ?> €</td>
+              <td class="price"><?= formatirajCijenu($cijena) ?></td>
+              <td class="price"><?= formatirajCijenu($pdv) ?></td>
+              <td class="price"><?= formatirajCijenu($ukupno) ?></td>
+              <td class="price"><?= formatirajCijenu($clanovi) ?></td>
             </tr>
             <?php } ?>
           </tbody>
         </table>
       </div>
-      <p class="price-note">Broj usluga: <?= count($usluge) ?> | Ukupno s PDV-om: <?= number_format($zbroj, 2, ",", ".") ?> €</p>
+      <p class="price-note">Broj usluga: <?= count($usluge) ?> | Ukupno s PDV-om: <?= formatirajCijenu($zbroj) ?></p>
       <p class="price-note">Cijene ažurirane: <?php echo date("j. n. Y."); ?></p>
     </div>
   </section>
@@ -184,7 +184,7 @@ require __DIR__ . "/dijelovi/zaglavlje.php";
                     $iznos = $iznos * (1 - POPUST_ODRZAVANJE);
                     $klasa = "red-popust";
                 }
-                echo "<tr class=\"$klasa\"><td>$i</td><td class=\"price\">" . number_format($iznos, 2, ",", ".") . " €</td></tr>";
+                echo "<tr class=\"$klasa\"><td>$i</td><td class=\"price\">" . formatirajCijenu($iznos) . "</td></tr>";
             }
             ?>
           </tbody>
