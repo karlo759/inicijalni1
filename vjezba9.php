@@ -6,7 +6,7 @@ function kvadrat($broj) {
     return $broj * $broj;
 }
 
-function ukupnoSPdv($cijena, $stopa = 0.25) {
+function ukupnoSPdv($cijena, $stopa = PDV) {
     return $cijena + $cijena * $stopa;
 }
 

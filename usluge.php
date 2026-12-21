@@ -131,8 +131,8 @@ require __DIR__ . "/dijelovi/zaglavlje.php";
             $zbroj = 0;
             foreach ($usluge as $usluga) {
                 $cijena = $usluga["cijena"];
-                $pdv = round($cijena * PDV, 2);
                 $ukupno = cijenaSPdv($cijena);
+                $pdv = round($ukupno - $cijena, 2);
                 $zbroj += $ukupno;
                 $clanovi = round($ukupno * (1 - POPUST_CLANOVI));
             ?>
