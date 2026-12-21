@@ -1,4 +1,7 @@
 <?php
+require __DIR__ . "/podaci/usluge.php";
+?>
+<?php
 const RADNI_OD = 8;
 const RADNI_DO = 16;
 const SUBOTA_OD = 9;
@@ -123,6 +126,15 @@ require __DIR__ . "/dijelovi/zaglavlje.php";
                     echo "<option value=\"$g\">$g</option>";
                 }
                 ?>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="cf-usluga">Zanima me usluga</label>
+              <select id="cf-usluga" name="usluga">
+                <option value="">Odaberi uslugu</option>
+                <?php foreach ($usluge as $usluga) { ?>
+                  <option><?= htmlspecialchars($usluga["naziv"]) ?></option>
+                <?php } ?>
               </select>
             </div>
             <div class="field full">
