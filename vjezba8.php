@@ -46,5 +46,35 @@
         echo "$kljuc: $vrijednost<br>";
     }
     ?>
+
+    <h2>B2 – Niz nizova</h2>
+    <?php
+    $usluge = [
+        ["naziv" => "Procjena rizika", "cijena" => 450],
+        ["naziv" => "Sigurnosna analiza", "cijena" => 1280],
+        ["naziv" => "Edukacija zaposlenika", "cijena" => 300]
+    ];
+
+    $zbroj = 0;
+    $najskuplja = $usluge[0];
+    $brojIspod500 = 0;
+
+    foreach ($usluge as $usluga) {
+        echo $usluga["naziv"] . " – " . $usluga["cijena"] . " €<br>";
+        $zbroj += $usluga["cijena"];
+
+        if ($usluga["cijena"] > $najskuplja["cijena"]) {
+            $najskuplja = $usluga;
+        }
+
+        if ($usluga["cijena"] < 500) {
+            $brojIspod500++;
+        }
+    }
+
+    echo "<p>Zbroj svih cijena: $zbroj €</p>";
+    echo "<p>Najskuplja usluga: {$najskuplja['naziv']} ({$najskuplja['cijena']} €)</p>";
+    echo "<p>Broj usluga jeftinijih od 500 €: $brojIspod500</p>";
+    ?>
 </body>
 </html>
