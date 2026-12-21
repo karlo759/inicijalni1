@@ -1,4 +1,5 @@
 <?php
+// TSD-4RT | KČ | 21.12.2026.
 $izbornik = [
     "index.php" => "Početna",
     "o-nama.php" => "O nama",

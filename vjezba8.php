@@ -1,3 +1,6 @@
+<?php
+// TSD-4RT | KČ | 21.12.2026.
+?>
 <!DOCTYPE html>
 <html lang="hr">
 <head>

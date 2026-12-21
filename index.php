@@ -1,17 +1,23 @@
 <?php
 $sat = (int) date("G");
 
-$klijent1 = "Marija, računovodstveni ured";
-$misljenje1 = "Nakon edukacije nitko u uredu više ne otvara sumnjive privitke.";
-$ocjena1 = 5;
-
-$klijent2 = "Ivan, web trgovina";
-$misljenje2 = "Analiza je pronašla dvije ranjivosti koje smo odmah popravili.";
-$ocjena2 = 4;
-
-$klijent3 = "Petra, mala tvrtka";
-$misljenje3 = "Korisni savjeti, ali na izvještaj smo čekali malo dulje.";
-$ocjena3 = 3;
+$misljenja = [
+    [
+        "ime" => "Marija, računovodstveni ured",
+        "tekst" => "Nakon edukacije nitko u uredu više ne otvara sumnjive privitke.",
+        "ocjena" => 5,
+    ],
+    [
+        "ime" => "Ivan, web trgovina",
+        "tekst" => "Analiza je pronašla dvije ranjivosti koje smo odmah popravili.",
+        "ocjena" => 4,
+    ],
+    [
+        "ime" => "Petra, mala tvrtka",
+        "tekst" => "Korisni savjeti, ali na izvještaj smo čekali malo dulje.",
+        "ocjena" => 3,
+    ],
+];
 ?>
 <!DOCTYPE html>
 <!-- TSD-4RT  22.09.2026. -->
@@ -104,46 +110,24 @@ require __DIR__ . "/dijelovi/zaglavlje.php";
         <h2>Što kažu naši klijenti</h2>
       </div>
       <div class="grid grid-3">
+        <?php
+        $zbrojOcjena = 0;
+        foreach ($misljenja as $misljenje) {
+            $zbrojOcjena += $misljenje["ocjena"];
+        ?>
         <div class="card">
           <p class="zvjezdice"><?php
           for ($i = 1; $i <= 5; $i++) {
-              if ($i <= $ocjena1) {
-                  echo "★";
-              } else {
-                  echo "☆";
-              }
+              echo $i <= $misljenje["ocjena"] ? "★" : "☆";
           }
           ?></p>
-          <p><?php echo $misljenje1; ?></p>
-          <h3><?php echo $klijent1; ?></h3>
+          <p><?= $misljenje["tekst"] ?></p>
+          <h3><?= $misljenje["ime"] ?></h3>
         </div>
-        <div class="card">
-          <p class="zvjezdice"><?php
-          for ($i = 1; $i <= 5; $i++) {
-              if ($i <= $ocjena2) {
-                  echo "★";
-              } else {
-                  echo "☆";
-              }
-          }
-          ?></p>
-          <p><?php echo $misljenje2; ?></p>
-          <h3><?php echo $klijent2; ?></h3>
-        </div>
-        <div class="card">
-          <p class="zvjezdice"><?php
-          for ($i = 1; $i <= 5; $i++) {
-              if ($i <= $ocjena3) {
-                  echo "★";
-              } else {
-                  echo "☆";
-              }
-          }
-          ?></p>
-          <p><?php echo $misljenje3; ?></p>
-          <h3><?php echo $klijent3; ?></h3>
-        </div>
+        <?php } ?>
       </div>
+      <?php $prosjek = $zbrojOcjena / count($misljenja); ?>
+      <p>Prosječna ocjena: <?= number_format($prosjek, 1, ",", ".") ?></p>
     </div>
   </section>
 
